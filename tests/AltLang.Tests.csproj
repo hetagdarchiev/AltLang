@@ -1,0 +1,36 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AltLang.Tests</AssemblyName>
+    <RootNamespace>AltLang.Tests</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <LangVersion>7.3</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CodePage>65001</CodePage>
+    <ApplicationManifest>..\src\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Xaml"/>
+    <Reference Include="WindowsBase"/>
+    <Reference Include="PresentationCore"/>
+    <Reference Include="PresentationFramework"/>
+    <ProjectReference Include="..\src\AltLang.csproj">
+      <Project>{7877D35F-0410-4819-8699-80B1B175BCC9}</Project>
+      <Name>AltLang</Name>
+    </ProjectReference>
+    <Compile Include="Tests.cs"/>
+    <Compile Include="Live.cs"/>
+  </ItemGroup>
+  <Target Name="BuildProbe" AfterTargets="Build">
+    <Csc Sources="Probe.cs" OutputAssembly="$(OutputPath)Probe.exe" TargetType="winexe"
+         References="@(ReferencePath)" CodePage="65001" UseSharedCompilation="false"/>
+  </Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
